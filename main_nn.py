@@ -83,8 +83,8 @@ def loadModel():
 
 # Create new birds and mutate their neural nets
 def resetAndMutateBirds(birdGroup, birdsNum):
-    learningRate = 0.05
-    mutateProbability = 0.1
+    learningRate = 0.03
+    mutateProbability = 0.2
     elitism = 1 # The number of birds that will have the exactly same best nn without mutation
 
     for i in range(birdsNum):
@@ -126,7 +126,7 @@ def resetGame():
     global bestScore
 
     # Reset game elements state and create new birds
-    resetAndMutateBirds(birdGroup, 50)
+    resetAndMutateBirds(birdGroup, birdsNum)
     pipesGenerator.reset()
 
     # Reset score
@@ -168,7 +168,7 @@ def setBestNeuralNetwork():
 loadModel()
 
 # !!!! Create Birds !!!!
-createBirds(birdGroup, 50)
+createBirds(birdGroup, birdsNum)
 
 while running:
     # fill the screen with a color to wipe away anything from last frame

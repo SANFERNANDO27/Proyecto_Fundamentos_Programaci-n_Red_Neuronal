@@ -30,7 +30,7 @@ class PipesAndGap:
     def __init__(self, x,
                  pipes_group: pygame.sprite.Group,
                  gaps_group: pygame.sprite.Group,
-                 pipe_img: pygame.sprite.Group):
+                 pipe_img: pygame.Surface):
         # Create the gap
         gap_y_center = random.randint(
             constants.INITIAL_PIPES_Y_MIN_POSE,

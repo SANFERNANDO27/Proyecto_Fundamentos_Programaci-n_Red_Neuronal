@@ -179,6 +179,10 @@ def reset_game():
 
 # Save the best neural network in keras format
 def save_best_model():
+    if best_nn is None:
+        print("No model to save")
+        return
+
     nn_dir = "neural_network"
     best_nn_path = constants.BEST_MODEL_PATH
     path_list = [nn_dir, best_nn_path]

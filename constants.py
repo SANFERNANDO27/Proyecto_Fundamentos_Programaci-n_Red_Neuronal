@@ -1,6 +1,10 @@
 '''
 This module is used to store constants that are utilized throughout the project.
 It only includes the Pygame library for handling images.
+
+Api documentation reference:
+
+- Pygame: https://www.pygame.org/docs/
 '''
 
 import pygame

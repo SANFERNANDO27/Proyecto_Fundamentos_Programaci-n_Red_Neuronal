@@ -2,6 +2,10 @@
 This class includes a timer that helps us measure time, a function that makes it easier to draw text on the screen, and
 a function for scaling images. It only imports one library: pygame. This library is used for tracking execution time,
 scaling images, and handling text.
+
+Api documentation reference:
+
+- pygame: https://www.pygame.org/docs/
 '''
 
 import pygame

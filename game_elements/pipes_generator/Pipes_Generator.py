@@ -7,6 +7,11 @@ intervals.
 This module includes 2 libraries:
 - pygame: for physics and sprites
 - random: to choice between sprites and to generate a random opening position
+
+Api documentation reference:
+
+- pygame: https://www.pygame.org/docs/
+- random: https://docs.python.org/3/library/random.html
 '''
 
 import pygame

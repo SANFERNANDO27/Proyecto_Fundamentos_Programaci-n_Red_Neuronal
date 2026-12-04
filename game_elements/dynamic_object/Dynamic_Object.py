@@ -5,6 +5,10 @@ class that inherits from the former; however, it contains two segments that over
 background.
 
 This file contains only the Pygame library, used for managing rects, sprites, and physics.
+
+Api documentation reference:
+
+- pygame: https://www.pygame.org/docs/
 '''
 
 import pygame

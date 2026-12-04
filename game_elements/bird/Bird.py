@@ -9,6 +9,12 @@ This module includes 3 important libraries:
 - math: for some angle calculations
 - random: to choice between tree sprites (blue, red or yellow bird)
 
+Api documentation reference:
+
+- Pygame: https://www.pygame.org/docs/
+- Random: https://docs.python.org/3/library/random.html
+- Math: https://docs.python.org/3/library/math.html
+
 The idea of the bird is that it only moves along the y-axis and all
 the other game elements moves toward the bird. This creates and
 effect that makes the player believe the bird is moving.

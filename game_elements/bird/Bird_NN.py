@@ -8,6 +8,13 @@ This module includes 4 important libraries:
 - random: to choice between tree sprites (blue, red or yellow bird)
 - tensorflow: controls the conversion of inputs into tensors
 
+Api documentation reference:
+
+- pygame: https://www.pygame.org/docs/
+- math: https://docs.python.org/3/library/math.html
+- random: https://docs.python.org/3/library/random.html
+- tensorflow: https://www.tensorflow.org/learn
+
 
 The idea of the bird is that it only moves along the y-axis and all
 the other game elements moves toward the bird. This creates and

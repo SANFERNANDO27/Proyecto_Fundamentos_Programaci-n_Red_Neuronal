@@ -7,13 +7,19 @@ This module haves some important libraries:
 - random: Manages some random operations.
 - Copy: It is used to create copies of objects such that changes to these copies do not affect the original.
 - os: It is used to check whether a file for a previously saved model exists.
+
+Api documentation reference:
+
+- Pygame: https://www.pygame.org/docs/
+- Random: https://docs.python.org/3/library/random.html
+- Copy: https://docs.python.org/3/library/copy.html
+- Os: https://docs.python.org/3/library/os.html
 '''
 import pygame
-
-import constants
 import random
 import copy
 import os
+import constants
 from game_elements.bird.Bird_NN import Bird
 from game_elements.dynamic_object.Dynamic_Object import BackgroundDynamicImage
 from game_elements.pipes_generator.Pipes_Generator import Pipes_Generator
@@ -62,7 +68,7 @@ bestFitness = 0
 bestNN = None
 
 # Create the bird list (this is made like this to make easier the Neural Network training)
-birdsNum = 50
+birdsNum = 10
 birdGroup = pygame.sprite.Group()
 
 # Check if we have a saved model and load it

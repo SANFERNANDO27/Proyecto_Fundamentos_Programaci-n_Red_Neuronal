@@ -10,10 +10,14 @@ The train method is evolutive. We set several birds play, and then we select the
 Then we clone the best bird several times and mutate each of its children. We repeat this cycle until
 we get an efficient model.
 
-This class includes 3 libraries: TensorFlow for neural network development, Keras for tensor handling, and NumPy for
+This class includes 2 libraries: TensorFlow for neural network development, Keras for tensor handling, and NumPy for
 various operations and matrix generation.
+
+Api documentation reference:
+
+- TensorFlow and Keras: https://www.tensorflow.org/learn
+- Numpy: https://numpy.org/doc/stable/
 '''
-from asyncio import constants
 
 import tensorflow as tf
 import numpy as np

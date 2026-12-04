@@ -9,9 +9,12 @@ library, that manages the window creation, the sprites, animations
 and clock.
 The last one is the python native library, random. This last one
 only works for select the background theme.
-'''
-from tokenize import String
 
+Api documentation reference:
+
+- Pygame: https://www.pygame.org/docs/
+- Random: https://docs.python.org/3/library/random.html
+'''
 import pygame
 
 import constants

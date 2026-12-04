@@ -41,11 +41,11 @@ start_game = False
 
 # Images
 get_ready_img = pygame.image.load(
-    "assets/sprites/Game_play/get_ready_message.png"
+    "assets/sprites/game_play/get_ready_message.png"
 )
-game_over_img = pygame.image.load("assets/sprites/Game_play/game_over.png")
+game_over_img = pygame.image.load("assets/sprites/game_play/game_over.png")
 reload_button = scale_image(
-    pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45
+    pygame.image.load("assets/sprites/game_play/reload_button.png"), 0.45
 )
 reload_button.set_alpha(240)  # Change opacity
 
@@ -80,7 +80,7 @@ pipes_generator = PipesGenerator()
 # !!!! Score variable !!!!
 score = 0
 
-
+# Draw the score on the screen
 def draw_score():
     text = str(score)
     draw_text(
@@ -91,7 +91,7 @@ def draw_score():
         window
     )
 
-
+# Draw the game over button on the screen
 def game_over():
     # Draw game over img
     window.blit(game_over_img, constants.GAME_OVER_IMG_POSITION)
@@ -169,8 +169,6 @@ while running:
 
     else:
         window.blit(get_ready_img, constants.GET_READY_IMG_POSITION)
-
-    # print(run)
 
     # !!!! Game Over if the bird collides with a pipe !!!!
 

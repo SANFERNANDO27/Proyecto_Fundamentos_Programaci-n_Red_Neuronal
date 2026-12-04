@@ -48,11 +48,11 @@ start_game = False
 
 # Images
 get_ready_img = pygame.image.load(
-    "assets/sprites/Game_play/get_ready_message.png"
+    "assets/sprites/game_play/get_ready_message.png"
 )
-game_over_img = pygame.image.load("assets/sprites/Game_play/game_over.png")
+game_over_img = pygame.image.load("assets/sprites/game_play/game_over.png")
 reload_button = scale_image(
-    pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45
+    pygame.image.load("assets/sprites/game_play/reload_button.png"), 0.45
 )
 reload_button.set_alpha(240)  # Change opacity
 
@@ -213,8 +213,6 @@ def set_best_neural_network():
             best_fitness = fitness
             # Update the new best nn
             best_nn = bird.get_neural_network()
-
-        # print(f"best fitness: {best_fitness}, fitness: {fitness}")
 
 
 # Load model if exist

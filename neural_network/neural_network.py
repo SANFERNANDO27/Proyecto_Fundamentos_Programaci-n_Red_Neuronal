@@ -35,6 +35,9 @@ class NeuralNetwork:
             layers.Dense(units=1, activation='sigmoid')
         ])
 
+    # This is the function that make predictions
+    # It receives the matrix with the data of the game,
+    # and it returns the probability of jump or do nothing
     @tf.function
     def predict(self, x):
         prediction = self.model(x, training=False)
@@ -72,10 +75,12 @@ class NeuralNetwork:
             # Apply the mutation to the neural net
             layer.set_weights([w, b])
 
+    # Save the model in .keras format
     def save_model(self, path="best_model.keras"):
         self.model.save(path)
         print("model saved correctly")
 
+    # Load a .keras file with a trained model
     @staticmethod
     def load_model(path="best_model.keras"):
         nn = NeuralNetwork()

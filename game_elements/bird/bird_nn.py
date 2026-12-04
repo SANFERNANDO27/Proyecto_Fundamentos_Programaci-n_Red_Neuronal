@@ -27,7 +27,6 @@ import random
 
 import pygame
 import tensorflow as tf
-from tensorflow.python.framework.test_ops import none
 
 import constants
 from neural_network.neural_network import NeuralNetwork
@@ -123,7 +122,6 @@ class Bird(pygame.sprite.Sprite):
         # cannot spam the jump
         if self.alive and self.delta_y > 0:
             self.delta_y = -constants.JUMPING_VELOCITY
-            # self.jump_sound.play()
 
     # This function controls the gravity, so if the player
     # doesn't jump, the bird falls with constant acceleration.
@@ -151,7 +149,8 @@ class Bird(pygame.sprite.Sprite):
         # Iterate for each obstacle to detect a collision
         for obstacle in obstacle_group:
             if self.hitbox.colliderect(obstacle.rect):
-                # Kill the bird in case of collision
+                # Trigger game over function that it kills
+                # the bird
                 self.game_over()
 
         # Iterate for each gap to detect a collision
@@ -184,6 +183,7 @@ class Bird(pygame.sprite.Sprite):
         pygame.draw.rect(window, "red", self.rect)
         pygame.draw.rect(window, "green", self.hitbox)
 
+    # Reset pose, velocity, frame, score and alive variable
     def reset(self, x, y):
         # Revive
         self.alive = True
@@ -201,6 +201,7 @@ class Bird(pygame.sprite.Sprite):
         # Reset score
         self.score = 0
 
+    # Get the current score of the bird
     def get_score(self):
         return self.score
 
@@ -221,6 +222,7 @@ class Bird(pygame.sprite.Sprite):
 
         return fitness
 
+    # Returns true if the bird is alive
     def is_alive(self):
         return self.alive
 
@@ -228,9 +230,11 @@ class Bird(pygame.sprite.Sprite):
     def get_y_position(self):
         return self.rect.centery
 
+    # Get the x position of the bird
     def get_x_position(self):
         return self.rect.x
 
+    # Get the y position of the bird
     def get_y_velocity(self):
         return self.delta_y
 

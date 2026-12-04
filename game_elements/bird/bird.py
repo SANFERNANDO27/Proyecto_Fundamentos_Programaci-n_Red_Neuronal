@@ -136,7 +136,6 @@ class Bird(pygame.sprite.Sprite):
             if self.hitbox.colliderect(obstacle.rect):
                 # Kill the bird in case of collision
                 self.game_over()
-                # self.kill()
 
         # Iterate for each gap to detect a collision
         for gap in gap_group:
@@ -163,6 +162,7 @@ class Bird(pygame.sprite.Sprite):
         pygame.draw.rect(window, "red", self.rect)
         pygame.draw.rect(window, "green", self.hitbox)
 
+    # Reset pose, velocity, frame, score and alive variable
     def reset(self, x, y):
         # Revive
         self.alive = True
@@ -180,16 +180,17 @@ class Bird(pygame.sprite.Sprite):
         # Reset score
         self.score = 0
 
+    # Get current score
     def get_score(self):
         return self.score
 
+    # Return true if the bird is alive
     def is_alive(self):
         return self.alive
 
     # This is the function that we call in the main module for execute
     # all the other important physics and animations functions
     def update(self, window, obstacle_group, gap_group):
-        # self.draw(window)
         self.update_animation()
         self.gravity()
         self.verify_collision(obstacle_group, gap_group)

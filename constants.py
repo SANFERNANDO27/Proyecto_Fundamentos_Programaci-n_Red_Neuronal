@@ -59,8 +59,8 @@ ANIMATIONS_LIST = [
 DELTA_X = 1
 
 # Pipes
-PIPE_GREEN_IMG = pygame.image.load("assets/sprites/Pipe/pipe-green.png")
-PIPE_RED_IMG = pygame.image.load("assets/sprites/Pipe/pipe-red.png")
+PIPE_GREEN_IMG = pygame.image.load("assets/sprites/pipe/pipe-green.png")
+PIPE_RED_IMG = pygame.image.load("assets/sprites/pipe/pipe-red.png")
 
 PIPES_IMG_LIST = [PIPE_GREEN_IMG, PIPE_RED_IMG]
 
@@ -75,16 +75,16 @@ GENERATION_TIME = 3.0
 WINDOW_BACKGROUND_COLOR = "White"
 
 # !!!! Horizon !!!!
-HORIZON_IMAGE = pygame.image.load("assets/sprites/Background/base.png")
+HORIZON_IMAGE = pygame.image.load("assets/sprites/background/base.png")
 HORIZON_WIDTH = HORIZON_IMAGE.get_width()
 HORIZON_HEIGHT = HORIZON_IMAGE.get_height()
 
 # !!!! Background !!!!
 BACKGROUND_DAY_IMAGE = pygame.image.load(
-    "assets/sprites/Background/background-day.png"
+    "assets/sprites/background/background-day.png"
 )
 BACKGROUND_NIGHT_IMAGE = pygame.image.load(
-    "assets/sprites/Background/background-night.png"
+    "assets/sprites/background/background-night.png"
 )
 BACKGROUND_IMAGE_LIST = [BACKGROUND_DAY_IMAGE, BACKGROUND_NIGHT_IMAGE]
 

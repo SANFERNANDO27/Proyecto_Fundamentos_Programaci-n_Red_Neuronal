@@ -26,6 +26,7 @@ class DynamicObject(pygame.sprite.Sprite):
         self.rect = image.get_rect()
         self.rect.center = (x, y)
 
+    # Move the object on the x-axis
     def move(self):
         self.rect.x -= constants.DELTA_X
 
@@ -33,6 +34,7 @@ class DynamicObject(pygame.sprite.Sprite):
         if self.rect.right < 0:
             self.kill()
 
+    # Draw the sprites on the screen
     def draw(self, window, draw_hitbox=False):
         # draw image
         window.blit(self.image, self.rect)
@@ -40,6 +42,7 @@ class DynamicObject(pygame.sprite.Sprite):
         if draw_hitbox:
             pygame.draw.rect(window, pygame.Color("red"), self.rect, 1)
 
+    # Update the object each frame
     def update(self):
         self.move()
 
@@ -59,6 +62,9 @@ class BackgroundDynamicImage(DynamicObject):
         self.rect_list = [self.rect, self.rect2]
         self.rect_index = 0
 
+    # Draw the sprites of the background
+    # This override is important because it replaces the image
+    # when the current background goes off the screen
     def draw(self, window):
         window.blit(self.image, self.rect)
         window.blit(self.image, self.rect2)
@@ -72,6 +78,7 @@ class BackgroundDynamicImage(DynamicObject):
         if self.rect_index >= len(self.rect_list):
             self.rect_index = 0
 
+    # Move both backgrounds on the x-axis
     def move(self, velocity_multiplier=1):
         self.rect.x -= constants.DELTA_X
         self.rect2.x -= constants.DELTA_X

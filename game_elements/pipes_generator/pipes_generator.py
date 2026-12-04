@@ -65,6 +65,7 @@ class PipesGenerator:
         # Select a random pipe color
         self.pipe_img = random.choice(constants.PIPES_IMG_LIST)
 
+    # Generate pipes and gap on the game
     def generate(self):
         if self.timer.get_seconds() > constants.GENERATION_TIME:
             PipesAndGap(
@@ -75,23 +76,28 @@ class PipesGenerator:
             )
             self.timer.reset()
 
+    # Draw the sprites on the screen
     def draw(self, window):
         self.pipes_group.draw(window)
         self.gaps_group.draw(window)
 
+    # Empty all the groups and reset the timer
     def reset(self):
         self.pipes_group.empty()
         self.gaps_group.empty()
         self.timer.reset()
 
+    # Update the dynamic objects and timer
     def update(self):
         self.timer.update()
         self.generate()
         self.pipes_group.update()
         self.gaps_group.update()
 
+    # Get the pipes group
     def get_pipes_group(self):
         return self.pipes_group
 
+    # Get the gaps group
     def get_gaps_group(self):
         return self.gaps_group

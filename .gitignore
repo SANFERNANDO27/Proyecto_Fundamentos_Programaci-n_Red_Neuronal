@@ -4,3 +4,6 @@
 # Cache
 __pycache__
 bird/__pycache__
+
+# Git ingore
+.gitignore

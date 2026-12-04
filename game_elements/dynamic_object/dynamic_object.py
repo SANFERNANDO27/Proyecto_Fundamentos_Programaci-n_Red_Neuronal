@@ -1,21 +1,25 @@
-'''
-This file defines two classes: Dynamic_Object and BackgroundDynamicImage. Dynamic_Object is a class that creates objects
-that—as the name suggests—are dynamic; specifically, models that move along the x-axis. BackgroundDynamicImage is a
-class that inherits from the former; however, it contains two segments that overlap to create the effect of a repeating
-background.
+"""
+This file defines two classes: DynamicObject and
+BackgroundDynamicImage. DynamicObject is a class that creates objects
+that—as the name suggests—are dynamic; specifically, models that move
+along the x-axis. BackgroundDynamicImage is a class that inherits from
+the former; however, it contains two segments that overlap to create
+the effect of a repeating background.
 
-This file contains only the Pygame library, used for managing rects, sprites, and physics.
+This file contains only the Pygame library, used for managing rects,
+sprites, and physics.
 
-Api documentation reference:
+API documentation reference:
 
 - pygame: https://www.pygame.org/docs/
-'''
+"""
 
 import pygame
 
 import constants
 
-class Dynamic_Object(pygame.sprite.Sprite):
+
+class DynamicObject(pygame.sprite.Sprite):
     def __init__(self, x, y, image: pygame.Surface):
         super().__init__()
         self.image = image
@@ -25,12 +29,12 @@ class Dynamic_Object(pygame.sprite.Sprite):
     def move(self):
         self.rect.x -= constants.DELTA_X
 
-        # kill the object if  pass through window
+        # kill the object if pass through window
         if self.rect.right < 0:
             self.kill()
 
-    def draw(self, window, draw_hitbox = False):
-        #draw image
+    def draw(self, window, draw_hitbox=False):
+        # draw image
         window.blit(self.image, self.rect)
         # Draw hitbox
         if draw_hitbox:
@@ -39,7 +43,8 @@ class Dynamic_Object(pygame.sprite.Sprite):
     def update(self):
         self.move()
 
-class BackgroundDynamicImage(Dynamic_Object):
+
+class BackgroundDynamicImage(DynamicObject):
     def __init__(self, image: pygame.Surface):
         image = image
         self.width = image.get_width()
@@ -59,12 +64,14 @@ class BackgroundDynamicImage(Dynamic_Object):
         window.blit(self.image, self.rect2)
 
         if self.rect_list[self.rect_index].right < 0:
-            self.rect_list[self.rect_index].x = self.rect_list[self.rect_index - 1].x + self.width
+            self.rect_list[self.rect_index].x = (
+                self.rect_list[self.rect_index - 1].x + self.width
+            )
             self.rect_index += 1
 
         if self.rect_index >= len(self.rect_list):
             self.rect_index = 0
 
-    def move(self, velocityMultiplier = 1):
+    def move(self, velocity_multiplier=1):
         self.rect.x -= constants.DELTA_X
         self.rect2.x -= constants.DELTA_X

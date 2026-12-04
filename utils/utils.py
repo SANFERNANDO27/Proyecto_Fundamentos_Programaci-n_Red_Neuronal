@@ -1,14 +1,16 @@
-'''
-This class includes a timer that helps us measure time, a function that makes it easier to draw text on the screen, and
-a function for scaling images. It only imports one library: pygame. This library is used for tracking execution time,
-scaling images, and handling text.
+"""
+This class includes a timer that helps us measure time, a function that
+makes it easier to draw text on the screen, and a function for scaling
+images. It only imports one library: pygame. This library is used for
+tracking execution time, scaling images, and handling text.
 
-Api documentation reference:
+API documentation reference:
 
 - pygame: https://www.pygame.org/docs/
-'''
+"""
 
 import pygame
+
 
 # Draw text on a window
 def draw_text(text, color, size, position, window):
@@ -16,9 +18,15 @@ def draw_text(text, color, size, position, window):
     img = font.render(text, True, color)
     window.blit(img, position)
 
+
 # Adjust the size of an image with a factor
-def scale_image(image: pygame.surface.Surface, scale: float) -> pygame.surface.Surface:
-    return pygame.transform.scale(image, (image.get_width() * scale, image.get_height() * scale))
+def scale_image(
+        image: pygame.surface.Surface,
+        scale: float) -> pygame.surface.Surface:
+    return pygame.transform.scale(
+        image, (image.get_width() * scale, image.get_height() * scale)
+    )
+
 
 class Timer():
     def __init__(self):
@@ -40,8 +48,8 @@ class Timer():
 
     # Get the measure in deci seconds
     def get_deci_seconds(self):
-        return self.time/100
+        return self.time / 100
 
     # Get the measure in seconds
     def get_seconds(self):
-        return self.time/1000
+        return self.time / 1000

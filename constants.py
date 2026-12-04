@@ -1,11 +1,11 @@
-'''
+"""
 This module is used to store constants that are utilized throughout the project.
 It only includes the Pygame library for handling images.
 
 Api documentation reference:
 
 - Pygame: https://www.pygame.org/docs/
-'''
+"""
 
 import pygame
 
@@ -27,14 +27,14 @@ BIRD_ANIMATION_COOLDOWN = 150
 
 MAX_BIRD_ANGLE = 25
 MIN_BIRD_ANGLE = -30
-BIRD_DELTA_X = 10 # Imaginary velocity to create the vector and modify the rotation speed
+# Imaginary velocity to create the vector and modify the rotation speed
+BIRD_DELTA_X = 10
 
 # Blue
 BLUE_BIRD_ANIMATION = [
     pygame.image.load("assets/sprites/bird/bluebird-downflap.png"),
     pygame.image.load("assets/sprites/bird/bluebird-midflap.png"),
     pygame.image.load("assets/sprites/bird/bluebird-upflap.png")
-
 ]
 
 # Red
@@ -42,7 +42,6 @@ RED_BIRD_ANIMATION = [
     pygame.image.load("assets/sprites/bird/redbird-downflap.png"),
     pygame.image.load("assets/sprites/bird/redbird-midflap.png"),
     pygame.image.load("assets/sprites/bird/redbird-upflap.png")
-
 ]
 
 # Yellow
@@ -50,10 +49,11 @@ YELLOW_BIRD_ANIMATION = [
     pygame.image.load("assets/sprites/bird/yellowbird-downflap.png"),
     pygame.image.load("assets/sprites/bird/yellowbird-midflap.png"),
     pygame.image.load("assets/sprites/bird/yellowbird-upflap.png")
-
 ]
 
-animationsList = [BLUE_BIRD_ANIMATION, RED_BIRD_ANIMATION, YELLOW_BIRD_ANIMATION]
+ANIMATIONS_LIST = [
+    BLUE_BIRD_ANIMATION, RED_BIRD_ANIMATION, YELLOW_BIRD_ANIMATION
+]
 
 # !!!! Dynamic objects !!!!
 DELTA_X = 1
@@ -80,8 +80,12 @@ HORIZON_WIDTH = HORIZON_IMAGE.get_width()
 HORIZON_HEIGHT = HORIZON_IMAGE.get_height()
 
 # !!!! Background !!!!
-BACKGROUND_DAY_IMAGE = pygame.image.load("assets/sprites/Background/background-day.png")
-BACKGROUND_NIGHT_IMAGE = pygame.image.load("assets/sprites/Background/background-night.png")
+BACKGROUND_DAY_IMAGE = pygame.image.load(
+    "assets/sprites/Background/background-day.png"
+)
+BACKGROUND_NIGHT_IMAGE = pygame.image.load(
+    "assets/sprites/Background/background-night.png"
+)
 BACKGROUND_IMAGE_LIST = [BACKGROUND_DAY_IMAGE, BACKGROUND_NIGHT_IMAGE]
 
 # Text

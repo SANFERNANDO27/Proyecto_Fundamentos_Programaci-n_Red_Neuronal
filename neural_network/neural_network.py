@@ -1,4 +1,4 @@
-'''
+"""
 This module contains the Artificial Intelligence model that will play the game.
 It consists of a neural network of 5 input variables, 1 hidden layer of 8 neurons (ReLu activation)
 and 1 output.
@@ -17,14 +17,15 @@ Api documentation reference:
 
 - TensorFlow and Keras: https://www.tensorflow.org/learn
 - Numpy: https://numpy.org/doc/stable/
-'''
+"""
 
-import tensorflow as tf
 import numpy as np
+import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
 
-class Neural_Network:
+
+class NeuralNetwork:
     def __init__(self):
         self.model = keras.Sequential([
             # Hidden ReLu layers
@@ -46,7 +47,7 @@ class Neural_Network:
     # The second parameter is the probability of each parameter to be mutated
     # with a logic mask.
 
-    def mutate(self, learningRate, probability):
+    def mutate(self, learning_rate, probability):
         for layer in self.model.layers:
             weights = layer.get_weights()
 
@@ -54,31 +55,30 @@ class Neural_Network:
             if len(weights) == 0:
                 continue
 
-            W, b = weights
+            w, b = weights
 
             # Probability mask
-            wMask = np.random.random(W.shape) < probability
-            bMask = np.random.random(b.shape) < probability
+            w_mask = np.random.random(w.shape) < probability
+            b_mask = np.random.random(b.shape) < probability
 
             # Gaussian distribution noise
-            wNoise = np.random.normal(0, learningRate, W.shape)
-            bNoise = np.random.normal(0, learningRate, b.shape)
+            w_noise = np.random.normal(0, learning_rate, w.shape)
+            b_noise = np.random.normal(0, learning_rate, b.shape)
 
             # Mutate the weights
-            W += wNoise * wMask
-            b += bNoise * bMask
+            w += w_noise * w_mask
+            b += b_noise * b_mask
 
             # Apply the mutation to the neural net
-            layer.set_weights([W, b])
+            layer.set_weights([w, b])
 
-    def saveModel(self, path="best_model.keras"):
+    def save_model(self, path="best_model.keras"):
         self.model.save(path)
         print("model saved correctly")
 
     @staticmethod
-    def loadModel(path="best_model.keras"):
-        nn = Neural_Network()
+    def load_model(path="best_model.keras"):
+        nn = NeuralNetwork()
         nn.model = keras.models.load_model(path)
 
         return nn
-

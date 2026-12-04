@@ -1,180 +1,223 @@
-'''
-This module is similar to the main class, with the difference that it spawns 50 birds to play simultaneously.
+"""
+This module is similar to the main class, with the difference that it
+spawns 10 birds to play simultaneously.
 It also removes player controls and handles file saving and loading.
 
-This module haves some important libraries:
-- pygame: manages the window creation, the sprites, animations and clock.
+This module has some important libraries:
+- pygame: manages the window creation, the sprites, animations and
+  clock.
 - random: Manages some random operations.
-- Copy: It is used to create copies of objects such that changes to these copies do not affect the original.
-- os: It is used to check whether a file for a previously saved model exists.
+- Copy: It is used to create copies of objects such that changes to
+  these copies do not affect the original.
+- os: It is used to check whether a file for a previously saved model
+  exists.
 
-Api documentation reference:
+API documentation reference:
 
 - Pygame: https://www.pygame.org/docs/
 - Random: https://docs.python.org/3/library/random.html
 - Copy: https://docs.python.org/3/library/copy.html
 - Os: https://docs.python.org/3/library/os.html
-'''
-import pygame
-import random
+"""
 import copy
 import os
+import random
+
+import pygame
+
 import constants
-from game_elements.bird.Bird_NN import Bird
-from game_elements.dynamic_object.Dynamic_Object import BackgroundDynamicImage
-from game_elements.pipes_generator.Pipes_Generator import Pipes_Generator
-from utils.Utils import draw_text, scale_image
-from neural_network.Neural_Network import Neural_Network
+from game_elements.bird.bird_nn import Bird
+from game_elements.dynamic_object.dynamic_object import BackgroundDynamicImage
+from game_elements.pipes_generator.pipes_generator import PipesGenerator
+from neural_network.neural_network import NeuralNetwork
+from utils.utils import draw_text, scale_image
 
 # pygame setup (window, clock and flow variables)
 pygame.init()
 pygame.mixer.init()
-window = pygame.display.set_mode((constants.WINDOW_WIDTH, constants.WINDOW_HEIGHT))
+window = pygame.display.set_mode(
+    (constants.WINDOW_WIDTH, constants.WINDOW_HEIGHT)
+)
 clock = pygame.time.Clock()
 
-# This variable control the window flow, if true the window will run.
+# This variable controls the window flow, if true the window will run.
 running = True
 
-# This variable control the game flow, if true the game will begin.
-startGame = False
+# This variable controls the game flow, if true the game will begin.
+start_game = False
 
 # Images
-getReadyImg = pygame.image.load("assets/sprites/Game_play/get_ready_message.png")
-gameOverImg = pygame.image.load("assets/sprites/Game_play/game_over.png")
-reloadButton = scale_image(pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45)
-reloadButton.set_alpha(240) # Change opacity
+get_ready_img = pygame.image.load(
+    "assets/sprites/Game_play/get_ready_message.png"
+)
+game_over_img = pygame.image.load("assets/sprites/Game_play/game_over.png")
+reload_button = scale_image(
+    pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45
+)
+reload_button.set_alpha(240)  # Change opacity
 
-reloadButtonRect = reloadButton.get_rect(center=constants.RELOAD_BUTTON_POSITION)
+reload_button_rect = reload_button.get_rect(
+    center=constants.RELOAD_BUTTON_POSITION
+)
 
-# Reloud sound effect
-reloadSound = pygame.mixer.Sound("assets/audio/swoosh.wav")
+# Reload sound effect
+reload_sound = pygame.mixer.Sound("assets/audio/swoosh.wav")
 
 # !!!! Create Background !!!!
 # Select randomly between two background images (day and night)
-backgroundImage = random.choice(constants.BACKGROUND_IMAGE_LIST) # Select random background (day or night)
-background = BackgroundDynamicImage(backgroundImage)
+# Select random background (day or night)
+background_image = random.choice(constants.BACKGROUND_IMAGE_LIST)
+background = BackgroundDynamicImage(background_image)
 
 
 # !!!! Create Horizon !!!!
 horizon = BackgroundDynamicImage(constants.HORIZON_IMAGE)
 
 # !!!! Pipe generator !!!!
-pipesGenerator = Pipes_Generator()
+pipes_generator = PipesGenerator()
 
 # !!!! Score variable !!!!
-bestScore = 0
+best_score = 0
 # !!!! Best neural network !!!!
-bestFitness = 0
-bestNN = None
+best_fitness = 0
+best_nn = None
 
-# Create the bird list (this is made like this to make easier the Neural Network training)
-birdsNum = 10
-birdGroup = pygame.sprite.Group()
+# Create the bird list (this is made like this to make easier the Neural
+# Network training)
+birds_num = 10
+bird_group = pygame.sprite.Group()
+
 
 # Check if we have a saved model and load it
-def loadModel():
-    global bestNN
+def load_model():
+    global best_nn
 
-    nnDir = "neural_network"
-    bestNNPath = constants.BEST_MODEL_PATH
-    pathList = [nnDir, bestNNPath]
+    nn_dir = "neural_network"
+    best_nn_path = constants.BEST_MODEL_PATH
+    path_list = [nn_dir, best_nn_path]
 
-    path = "/".join(pathList)
+    path = "/".join(path_list)
 
     if os.path.exists(path):
-        bestNN = Neural_Network.loadModel(path)
+        best_nn = NeuralNetwork.load_model(path)
         print("Model loaded correctly")
     else:
         print("No model found")
 
+
 # Create new birds and mutate their neural nets
-def resetAndMutateBirds(birdGroup, birdsNum):
-    learningRate = 0.03
-    mutateProbability = 0.2
-    elitism = 1 # The number of birds that will have the exactly same best nn without mutation
+def reset_and_mutate_birds(bird_group, birds_num):
+    learning_rate = 0.03
+    mutate_probability = 0.2
+    # The number of birds that will have the exactly same best nn without
+    # mutation
+    elitism = 1
 
-    for i in range(birdsNum):
+    for i in range(birds_num):
         # Define a new neural network based on the best one
-        nn = copy.deepcopy(bestNN)
+        nn = copy.deepcopy(best_nn)
 
-        if i > elitism:
-            nn.mutate(learningRate, mutateProbability)
+        if i > elitism - 1:
+            nn.mutate(learning_rate, mutate_probability)
 
         # Create the new bird
-        bird = Bird(constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2, nn)
-        birdGroup.add(bird)
+        bird = Bird(
+            constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2, nn
+        )
+        bird_group.add(bird)
+
 
 # Create new birds. If we have a saved model, we clone and mutate the nn.
 # Else, we create new ones
-def createBirds(birdGroup, birdsNum):
-    if bestNN is None:
-        for i in range(birdsNum):
-            bird = Bird(constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2)
-            birdGroup.add(bird)
+def create_birds(bird_group, birds_num):
+    if best_nn is None:
+        for i in range(birds_num):
+            bird = Bird(
+                constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2
+            )
+            bird_group.add(bird)
     else:
-        resetAndMutateBirds(birdGroup, birdsNum)
+        reset_and_mutate_birds(bird_group, birds_num)
+
 
 # Check if the birds list is empty
-def isBirdGroupEmpty():
-    return len(birdGroup) == 0
+def is_bird_group_empty():
+    return len(bird_group) == 0
+
 
 # Draw the score on the top of the window
-def drawScore():
-    text = str(bestScore)
-    draw_text(text, pygame.Color("Black"), constants.SCORE_TEXT_SIZE, constants.SCORE_TEXT_POSITION, window)
+def draw_score():
+    text = str(best_score)
+    draw_text(
+        text,
+        pygame.Color("Black"),
+        constants.SCORE_TEXT_SIZE,
+        constants.SCORE_TEXT_POSITION,
+        window
+    )
+
 
 # Reset the game if all the birds die
-def gameOver():
-    resetGame()
+def game_over():
+    reset_game()
+
 
 # Reset and reload the game
-def resetGame():
-    global bestScore
+def reset_game():
+    global best_score
 
     # Reset game elements state and create new birds
-    resetAndMutateBirds(birdGroup, birdsNum)
-    pipesGenerator.reset()
+    reset_and_mutate_birds(bird_group, birds_num)
+    pipes_generator.reset()
 
     # Reset score
-    bestScore = 0
+    best_score = 0
 
     # play the reload sound effect
-    reloadSound.play()
+    reload_sound.play()
+
 
 # Save the best neural network in keras format
-def saveBestModel():
-    nnDir = "neural_network"
-    bestNNPath = constants.BEST_MODEL_PATH
-    pathList = [nnDir, bestNNPath]
+def save_best_model():
+    nn_dir = "neural_network"
+    best_nn_path = constants.BEST_MODEL_PATH
+    path_list = [nn_dir, best_nn_path]
 
-    path = "/".join(pathList)
+    path = "/".join(path_list)
 
-    bestNN.saveModel(path)
+    best_nn.save_model(path)
+
 
 # Find the best neural network
-# It choose the models with the best score, with the most frame survived and those who were more close to pass through the gap
-def setBestNeuralNetwork():
-    global bestFitness, bestScore, bestNN
+# It chooses the models with the best score, with the most frame survived
+# and those who were more close to pass through the gap
+def set_best_neural_network():
+    global best_fitness, best_score, best_nn
 
-    for bird in birdGroup:
-        fitness = bird.getFitness()
-        score = bird.getScore()
+    for bird in bird_group:
+        fitness = bird.get_fitness()
+        score = bird.get_score()
 
-        # Check if the bird have best score
-        if fitness > bestFitness:
+        # Update the best score of the generation
+        if score > best_score:
+            best_score = score
+
+        # Check if the bird has better score than the overall
+        # best generations score (best_fitness)
+        if fitness > best_fitness:
             # Set the new score record
-            bestFitness = fitness
-            bestScore = score
+            best_fitness = fitness
             # Update the new best nn
-            bestNN = bird.getNeuralNetwork()
+            best_nn = bird.get_neural_network()
 
-        #print(f"best fitness: {bestFitness}, fitness: {fitness}")
+        # print(f"best fitness: {best_fitness}, fitness: {fitness}")
+
 
 # Load model if exist
-loadModel()
+load_model()
 
 # !!!! Create Birds !!!!
-createBirds(birdGroup, birdsNum)
+create_birds(bird_group, birds_num)
 
 while running:
     # fill the screen with a color to wipe away anything from last frame
@@ -184,50 +227,55 @@ while running:
     # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            saveBestModel()
+            save_best_model()
             running = False
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
-                startGame = True
+                start_game = True
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
-                if not startGame:
-                    startGame = True
+                if not start_game:
+                    start_game = True
 
             # Reload Button
-            if reloadButtonRect.collidepoint(event.pos) and isBirdGroupEmpty():
-                resetGame()
+            if (reload_button_rect.collidepoint(event.pos)
+                    and is_bird_group_empty()):
+                reset_game()
 
     # !!!! Render the game !!!!
 
     # Draw elements
     background.draw(window)
-    pipesGenerator.draw(window)
+    pipes_generator.draw(window)
     horizon.draw(window)
-    birdGroup.draw(window)
+    bird_group.draw(window)
 
-    if startGame:
+    if start_game:
         # Update elements
         background.update()
-        pipesGenerator.update()
+        pipes_generator.update()
         horizon.update()
-        birdGroup.update(window, pipesGenerator.getPipesGroup(), pipesGenerator.getGapsGroup())
+        bird_group.update(
+            window,
+            pipes_generator.get_pipes_group(),
+            pipes_generator.get_gaps_group()
+        )
 
         # Update score and draw score
-        if not isBirdGroupEmpty(): # Only update if we have birds
-            setBestNeuralNetwork() # Update best neural network
+        if not is_bird_group_empty():  # Only update if we have birds
+            set_best_neural_network()  # Update best neural network
 
-        drawScore()
+        draw_score()
 
-        if isBirdGroupEmpty():
-            gameOver()
+        if is_bird_group_empty():
+            game_over()
 
     else:
-        window.blit(getReadyImg, constants.GET_READY_IMG_POSITION)
+        window.blit(get_ready_img, constants.GET_READY_IMG_POSITION)
 
-    # !!!! Game Over if the bird collide with a pipe !!!!
+    # !!!! Game Over if the bird collides with a pipe !!!!
 
     # flip() the display to put your work on screen
     pygame.display.flip()

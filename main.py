@@ -1,98 +1,119 @@
-'''
+"""
 This module contains the main class.
 This class has the intention to bring together all the game elements.
 It also manages the window, the button bindings, the game score and
 the game flow.
 
-This module haves some important libraries, the first is the pygame
+This module has some important libraries, the first is the pygame
 library, that manages the window creation, the sprites, animations
 and clock.
 The last one is the python native library, random. This last one
 only works for select the background theme.
 
-Api documentation reference:
+API documentation reference:
 
 - Pygame: https://www.pygame.org/docs/
 - Random: https://docs.python.org/3/library/random.html
-'''
+"""
+import random
+
 import pygame
 
 import constants
-import random
-from game_elements.bird.Bird import Bird
-from game_elements.dynamic_object.Dynamic_Object import BackgroundDynamicImage
-from game_elements.pipes_generator.Pipes_Generator import Pipes_Generator
-from utils.Utils import draw_text, scale_image
+from game_elements.bird.bird import Bird
+from game_elements.dynamic_object.dynamic_object import BackgroundDynamicImage
+from game_elements.pipes_generator.pipes_generator import PipesGenerator
+from utils.utils import draw_text, scale_image
 
 # pygame setup (window, clock and flow variables)
 pygame.init()
 pygame.mixer.init()
-window = pygame.display.set_mode((constants.WINDOW_WIDTH, constants.WINDOW_HEIGHT))
+window = pygame.display.set_mode(
+    (constants.WINDOW_WIDTH, constants.WINDOW_HEIGHT)
+)
 clock = pygame.time.Clock()
 
-# This variable control the window flow, if true the window will run.
+# This variable controls the window flow, if true the window will run.
 running = True
 
-# This variable control the game flow, if true the game will begin.
-startGame = False
+# This variable controls the game flow, if true the game will begin.
+start_game = False
 
 # Images
-getReadyImg = pygame.image.load("assets/sprites/Game_play/get_ready_message.png")
-gameOverImg = pygame.image.load("assets/sprites/Game_play/game_over.png")
-reloadButton = scale_image(pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45)
-reloadButton.set_alpha(240) # Change opacity
+get_ready_img = pygame.image.load(
+    "assets/sprites/Game_play/get_ready_message.png"
+)
+game_over_img = pygame.image.load("assets/sprites/Game_play/game_over.png")
+reload_button = scale_image(
+    pygame.image.load("assets/sprites/Game_play/reload_button.png"), 0.45
+)
+reload_button.set_alpha(240)  # Change opacity
 
-reloadButtonRect = reloadButton.get_rect(center=constants.RELOAD_BUTTON_POSITION)
+reload_button_rect = reload_button.get_rect(
+    center=constants.RELOAD_BUTTON_POSITION
+)
 
-# Reloud sound effect
-reloadSound = pygame.mixer.Sound("assets/audio/swoosh.wav")
+# Reload sound effect
+reload_sound = pygame.mixer.Sound("assets/audio/swoosh.wav")
 
 # !!!! Create Bird !!!!
 bird = Bird(constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2)
 
-# Create the bird list (this is made like this to make easier the Neural Network training)
-birdGroup = pygame.sprite.Group()
-birdGroup.add(bird)
+# Create the bird list (this is made like this to make easier the Neural
+# Network training)
+bird_group = pygame.sprite.Group()
+bird_group.add(bird)
 
 # !!!! Create Background !!!!
 # Select randomly between two background images (day and night)
-backgroundImage = random.choice(constants.BACKGROUND_IMAGE_LIST) # Select random background (day or night)
-background = BackgroundDynamicImage(backgroundImage)
+# Select random background (day or night)
+background_image = random.choice(constants.BACKGROUND_IMAGE_LIST)
+background = BackgroundDynamicImage(background_image)
 
 
 # !!!! Create Horizon !!!!
 horizon = BackgroundDynamicImage(constants.HORIZON_IMAGE)
 
 # !!!! Pipe generator !!!!
-pipesGenerator = Pipes_Generator()
+pipes_generator = PipesGenerator()
 
 # !!!! Score variable !!!!
 score = 0
 
-def drawScore():
-    text = str(score)
-    draw_text(text, pygame.Color("Black"), constants.SCORE_TEXT_SIZE, constants.SCORE_TEXT_POSITION, window)
 
-def gameOver():
+def draw_score():
+    text = str(score)
+    draw_text(
+        text,
+        pygame.Color("Black"),
+        constants.SCORE_TEXT_SIZE,
+        constants.SCORE_TEXT_POSITION,
+        window
+    )
+
+
+def game_over():
     # Draw game over img
-    window.blit(gameOverImg, constants.GAME_OVER_IMG_POSITION)
+    window.blit(game_over_img, constants.GAME_OVER_IMG_POSITION)
 
     # Draw reload button
-    window.blit(reloadButton, reloadButtonRect)
+    window.blit(reload_button, reload_button_rect)
+
 
 # Reset and reload the game
-def resetGame():
-    global startGame
+def reset_game():
+    global start_game
 
     # Stop the game
-    startGame = False
+    start_game = False
 
     # Reset game elements state
     bird.reset(constants.WINDOW_WIDTH / 2, constants.WINDOW_HEIGHT / 2)
-    pipesGenerator.reset()
+    pipes_generator.reset()
 
     # play the reload sound effect
-    reloadSound.play()
+    reload_sound.play()
+
 
 while running:
     # fill the screen with a color to wipe away anything from last frame
@@ -106,47 +127,52 @@ while running:
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
-                startGame = True
+                start_game = True
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
-                if not startGame:
-                    startGame = True
+                if not start_game:
+                    start_game = True
 
                 bird.jump()
 
             # Reload Button
-            if reloadButtonRect.collidepoint(event.pos) and not bird.isAlive():
-                resetGame()
+            if (reload_button_rect.collidepoint(event.pos)
+                    and not bird.is_alive()):
+                reset_game()
 
     # !!!! Render the game !!!!
 
     # Draw elements
     background.draw(window)
-    pipesGenerator.draw(window)
+    pipes_generator.draw(window)
     horizon.draw(window)
-    birdGroup.draw(window)
+    bird_group.draw(window)
 
-    if startGame:
+    if start_game:
         # Update elements
         background.update()
-        pipesGenerator.update()
+        pipes_generator.update()
         horizon.update()
-        birdGroup.update(window, pipesGenerator.getPipesGroup(), pipesGenerator.getGapsGroup())
+        bird_group.update(
+            window,
+            pipes_generator.get_pipes_group(),
+            pipes_generator.get_gaps_group()
+        )
 
         # Update score and draw score
-        score = bird.getScore()
-        drawScore()
+        score = bird.get_score()
+        draw_score()
 
-        if not bird.isAlive():
-            gameOver()
+        if not bird.is_alive():
+            game_over()
 
     else:
-        window.blit(getReadyImg, constants.GET_READY_IMG_POSITION)
+        window.blit(get_ready_img, constants.GET_READY_IMG_POSITION)
 
-    #print(run)
+    # print(run)
 
-    # !!!! Game Over if the bird collide with a pipe !!!!
+    # !!!! Game Over if the bird collides with a pipe !!!!
 
     # flip() the display to put your work on screen
     pygame.display.flip()

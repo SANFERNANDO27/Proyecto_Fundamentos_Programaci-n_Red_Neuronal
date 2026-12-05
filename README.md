@@ -15,6 +15,8 @@ Para ejecutar el proyecto necesitas Python y las siguientes librerías.
 - **Pygame:** gestión del videojuego y sus físicas.
   Documentación: https://www.pygame.org/docs/
 
+    **Nota:** Pygame aún no tiene soporte para las últimas versiones de python, consulta los requisitos de versión en la documentación.
+
 - **NumPy:** operaciones con matrices y arreglos numéricos.
   Documentación: https://numpy.org/doc/stable/
 
@@ -58,6 +60,8 @@ Las siguientes instrucciones son para Windows con PowerShell.
    python -m pip install --upgrade pip
    python -m pip install pygame numpy tensorflow
    ```
+   **Nota:** si en este paso recibes un error, es casi seguro que está relacionado con tu versión de Python. En caso de ser así, recomendamos utilizar la versión 3.13.
+
 4. Desde la carpeta raíz del proyecto, ejecuta una de las dos versiones:
    ```powershell
    python main.py

@@ -50,9 +50,9 @@ Las siguientes instrucciones son para Windows con PowerShell.
    git clone https://github.com/SANFERNANDO27/Proyecto_Fundamentos_Programaci-n_Red_Neuronal.git
    cd Proyecto_Fundamentos_Programaci-n_Red_Neuronal
    ```
-2. Crea y activa un entorno virtual:
+2. Crea y activa un entorno virtual (recomendamos tener instalada la versión 3.13 de python https://www.python.org/downloads/):
    ```powershell
-   python -m venv .venv
+   py -3.13 -m venv .venv
    .venv\Scripts\Activate.ps1
    ```
 3. Instala las dependencias:

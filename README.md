@@ -1,38 +1,24 @@
 # Red Neuronal Evolutiva
-Este proyecto tiene por objetivo demostrar las capacidades del machine learning y de las redes neuronales para automatizar tareas. Este programa está dirigido para un público que le cuesta visualizar el funcionamiento de las mismas y su utilidad.
+Este proyecto tiene por objetivo demostrar las capacidades del machine learning y de las redes neuronales para automatizar tareas. Este programa está dirigido a un público al que le cuesta visualizar el funcionamiento de las mismas y su utilidad.
 
-El algoritmo en cuestión consta de dos partes:
+El proyecto consta de dos partes:
 
-La primera es un videojuego de tipo flappy bird totalmente funcional el cual puede ser jugado por el usuario mediante entradas básicas. Este videojuego puedes ejecutarlo en el siguiente archivo:
+La primera es un videojuego de tipo flappy bird totalmente funcional, el cual puede ser jugado por el usuario mediante entradas básicas. Se ejecuta con el archivo `main.py`.
 
-```bash main.py ``` 
-
-La segunda parte es el mismo videojuego, pero ahora controlado por una red neuronal evolutiva. Este lo puedes ejecutar en el siguiente archivo:
-
-```bash main_nn.py ``` 
+La segunda es el mismo videojuego, pero controlado por una red neuronal evolutiva. Se ejecuta con el archivo `main_nn.py`.
 
 ## Librerías y dependencias
-Para ejecutar el proyecto necesitas Python y las siguientes librerías. Las instrucciones de instalación se ejecutan desde una terminal, preferentemente con el entorno virtual del proyecto activado.
+Para ejecutar el proyecto necesitas Python y las siguientes librerías.
 
 ### Librerías que debes instalar
 
 - **Pygame:** gestión del videojuego y sus físicas.
-  ```bash
-  python -m pip install pygame
-  ```
   Documentación: https://www.pygame.org/docs/
 
 - **NumPy:** operaciones con matrices y arreglos numéricos.
-  ```bash
-  python -m pip install numpy
-  ```
   Documentación: https://numpy.org/doc/stable/
 
 - **TensorFlow:** desarrollo y ejecución de la red neuronal.
-  ```bash
-  python -m pip install --upgrade pip
-  python -m pip install tensorflow
-  ```
   Documentación: https://www.tensorflow.org/learn
   Guía de instalación: https://www.tensorflow.org/install
 
@@ -40,91 +26,111 @@ Para ejecutar el proyecto necesitas Python y las siguientes librerías. Las inst
 
 ### Módulos incluidos en Python
 
-Los siguientes módulos forman parte de la biblioteca estándar de Python. **No necesitas instalarlos con pip**; basta con importarlos en el código.
+Los siguientes módulos forman parte de la biblioteca estándar de Python. **No necesitas instalarlos con pip**.
 
-- **math:** funciones y constantes matemáticas. No requiere instalación.
+- **math:** funciones y constantes matemáticas.
   Documentación: https://docs.python.org/3/library/math.html
 
-- **random:** generación de números y selecciones pseudoaleatorias. No requiere instalación.
+- **random:** generación de números y selecciones pseudoaleatorias.
   Documentación: https://docs.python.org/3/library/random.html
 
-- **copy:** creación de copias superficiales y profundas de objetos. No requiere instalación.
+- **copy:** creación de copias profundas de objetos.
   Documentación: https://docs.python.org/3/library/copy.html
 
-- **os:** interacción con el sistema operativo y manejo de rutas y archivos. No requiere instalación.
+- **os:** manejo de rutas y archivos.
   Documentación: https://docs.python.org/3/library/os.html
 
-### Instalación rápida
+## Cómo ejecutar el proyecto
+Las siguientes instrucciones son para Windows con PowerShell.
 
-Si ya tienes una versión compatible de Python y `pip` configurado, puedes instalar las tres dependencias externas ejecutando:
+1. Clona el repositorio y entra en su carpeta:
+   ```powershell
+   git clone URL_DEL_REPOSITORIO
+   cd Proyecto_Fundamentos_Programaci-n_Red_Neuronal
+   ```
+2. Crea y activa un entorno virtual:
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+3. Instala las dependencias:
+   ```powershell
+   python -m pip install --upgrade pip
+   python -m pip install pygame numpy tensorflow
+   ```
+4. Desde la carpeta raíz del proyecto, ejecuta una de las dos versiones:
+   ```powershell
+   python main.py
+   ```
+   ```powershell
+   python main_nn.py
+   ```
 
-```bash
-python -m pip install pygame numpy tensorflow
-```
+### Controles
+- **`main.py`:** el clic izquierdo inicia la partida y hace saltar al pájaro. Al perder, usa el botón de reinicio.
+- **`main_nn.py`:** haz clic para iniciar. Las generaciones se reinician solas. Al cerrar la ventana se guarda el mejor modelo en `neural_network/best_model.keras`.
 
+## Funcionamiento del videojuego
 
-## Funcionamiento del Videojuego
+El videojuego tipo flappy bird utiliza la librería Pygame, la cual permite crear videojuegos sencillos con el lenguaje de programación Python.
 
-El videojuego tipo flappy bird funciona a partir de la librería pygame, la cual nos permite crear videojuegos sencillos utilizando el lenguaje de programación python
-
-El algoritmo más importante del videojuego puede ser descrito mediante este pseudocódigo:
+El algoritmo principal del videojuego puede describirse mediante este pseudocódigo:
 
 **Entradas**
-clickPresionado, collisionDetectada, obstaculoSuperado (Todas son de tipo Boleano)
+clicPresionado, colisionDetectada, obstaculoSuperado (todas de tipo booleano)
 ```
-1. DEFINIR puntaje
-2. SI clickPresionado:
-	2.1 ACCION saltar
-3. DE LO CONTRARIO:
-	3.1 ACCION caer
-4. SI obstaculoSuperado:
-	4.1 SUMAR puntaje + 1
-5. SI collisionDetectada:
-	5.1 ACCION destruirPajaro
+1. DEFINIR puntaje = 0
+2. MIENTRAS pajaro ESTE vivo:
+    2.1 SI clicPresionado:
+        2.1.1 ACCION saltar
+    2.2 DE LO CONTRARIO:
+        2.2.1 ACCION caer
+    2.3 SI obstaculoSuperado:
+        2.3.1 puntaje = puntaje + 1
+    2.4 SI colisionDetectada:
+        2.4.1 ACCION destruirPajaro
 ```
 **Salidas**
 puntaje -> entero
 
 ## Funcionamiento de la red neuronal
-Nuestra red neuronal funciona a partir de la librería tensorflow. Para poder entrenarlo utilizamos el proceso de evolución, en donde varios candidatos con pesos aleatorios son puestos a jugar para al final seleccionar al mejor, mutar sus pesos y repetir el proceso hasta encontrar al mejor modelo.
+La red neuronal utiliza la librería Keras y TensorFlow. Tiene 5 entradas, 2 capas ocultas de 8 neuronas con activación ReLu y 1 salida con activación sigmoide. Para entrenarla utilizamos un proceso evolutivo: varios candidatos juegan, se selecciona al mejor, se mutan copias de sus pesos y se repite el proceso.
 
-Nuestro proceso de redes neuronales puede describirse mediante dos pseudocódigos, el primero para describir el procesamiento y salidas de una sola red neuronal, y el segundo describe el proceso evolutivo de nuestros modelos.
-
-**Red Neuronal:**
+### Red neuronal
 
 **Entradas**
-posicionYDelPajaro, velocidadYDelPajaro, distanciaYAperturaDeObastaculo, posicionXObstaculo, posicionYAperturaDeObastaculo (Todas de tipo float) 
+posicionYPajaro, velocidadYPajaro, distanciaXObstaculo, posicionYApertura, distanciaYApertura (todas de tipo float)
 ```
-1. NORMALIZAR posicionYDelPajaro, distanciaXObstaculo, distanciaYAperturaDeObastaculo, posicionXObstaculo, posicionYAperturaDeObastaculo
-2. DEFINIR prediccion
-3. DEFINIR accion
-4. preddiccion = PROCESAR prediccionRedNeuronal(posicionYDelPajaro, distanciaXObstaculo, distanciaYAperturaDeObastaculo, posicionXObstaculo, posicionYAperturaDeObastaculo)
-5. SI prediccion == 1:
-    5.1 accion = saltar
-6. DE LO CONTRARIO:
-    6.1 accion = caer
-7. PROCESAR controlarPajaro(accion)
-8. LEER puntajeDePajaro
+1. NORMALIZAR las cinco entradas
+2. prediccion = PROCESAR redNeuronal(entradas)
+3. SI prediccion >= 0.5 Y pajaro ESTA cayendo:
+    3.1 ACCION saltar
+4. DE LO CONTRARIO:
+    4.1 ACCION caer
 ```
 **Salidas**
-accion -> dígito, puntajeDePajaro -> entero
+prediccion -> decimal entre 0 y 1
 
-**Proceso Evolutivo**  
+### Proceso evolutivo
+La aptitud (fitness) de cada pájaro se calcula así:
+
+`fitness = 100 * puntaje + 0.1 * fotogramasVivo + 10 / (1 + menorDistanciaYApertura)`
+
 ```
-1. DEFINIR listaDeRedesNeuronales
-2. DEFINIR puntajeMasAlto = 0
-3. DEFINIR mejorRedNeuronal
-4. REPETIR 50 VECES:
-	4.1 DEFINIR redNeuronalAleatorea
-	4.2 redNeuronalAleatorea = Nueva RedNeuronal
-	4.3 GUARDAR redNeuronal EN listaDeRedesNeuronales
-5. MIENTRAS listaDeRedesNeuronales NO SEA IGUAL A 0:
-	5.1 REPETIR POR CADA redNeuronal EN listaDeRedesNeuronales:
-		5.1.1 PROCESAR redNeuronal.controlarPajaro()
-		5.1.2 SI redNueronal.viva ES IGUAL A falso:
-			5.1.2.1 ACCION destruirRedNeuronal
-		5.1.3 SI redNeuronal.puntaje > puntajeMasAlto
-			5.1.3.1 puntajeMasAlto = redNeuronal.puntaje
-			5.1.3.2 mejorRedNeuronal = redNeuronal
-6. ACCION mutar(mejorRedNeuronal)
-```
+1. SI existe un modelo guardado:
+    1.1 CARGAR mejorRedNeuronal
+    1.2 CREAR 10 pájaros con copias de mejorRedNeuronal
+        (1 sin cambios y 9 mutadas)
+2. DE LO CONTRARIO:
+    2.1 CREAR 10 pájaros con redes aleatorias
+3. DEFINIR mejorFitness = 0
+4. MIENTRAS la ventana ESTE abierta:
+    4.1 REPETIR POR CADA pajaro:
+        4.1.1 PROCESAR controlarPajaro
+        4.1.2 SI pajaro.fitness > mejorFitness:
+            4.1.2.1 mejorFitness = pajaro.fitness
+            4.1.2.2 mejorRedNeuronal = pajaro.redNeuronal
+    4.2 SI no quedan pájaros:
+        4.2.1 CREAR 10 pájaros con copias de mejorRedNeuronal
+              (2 sin cambios y 8 mutadas)
+5. GUARDAR mejorRedNeuronal

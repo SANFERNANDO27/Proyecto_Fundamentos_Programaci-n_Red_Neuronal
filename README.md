@@ -45,7 +45,7 @@ Las siguientes instrucciones son para Windows con PowerShell.
 
 1. Clona el repositorio y entra en su carpeta:
    ```powershell
-   git clone URL_DEL_REPOSITORIO
+   git clone https://github.com/SANFERNANDO27/Proyecto_Fundamentos_Programaci-n_Red_Neuronal.git
    cd Proyecto_Fundamentos_Programaci-n_Red_Neuronal
    ```
 2. Crea y activa un entorno virtual:
